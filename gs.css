@@ -212,3 +212,13 @@ video::-webkit-media-controls,video::-webkit-media-controls-panel,video::-webkit
   .gs-ph::after{content:"";position:absolute;inset:0;background:var(--img) 50% 27%/116% auto no-repeat}
   .gs-v{left:-8%;width:116%;object-fit:contain;object-position:50% 30%;background:#0b0c0d var(--bg) center/cover no-repeat}
 }
+/* centred opening */
+.gs-intro{top:auto!important;bottom:8vh;text-align:center}
+.gs-intro .gs-k{justify-content:center}
+.gs-intro h1{text-shadow:0 4px 30px rgba(0,0,0,.85),0 0 2px rgba(0,0,0,.6)}
+.gs-iv-fg{left:50%;right:auto;transform:translateX(-50%)}
+.gs-intro-v::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(transparent,rgba(11,12,13,.85));pointer-events:none}
+@media (max-width:820px){.gs-intro{bottom:9vh;left:16px;right:16px}}
+.gs-iv-fg{top:13vh;bottom:3vh;height:84vh}
+.gs-cue{display:none}
+@media (max-width:820px){.gs-iv-fg{top:0;bottom:0;height:100%}}
