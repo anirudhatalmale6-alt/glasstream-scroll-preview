@@ -47,15 +47,41 @@
   function ensure(d) { if (!d.style.backgroundImage) { const u = `url("${d.dataset.src}")`; d.style.backgroundImage = u; d.style.setProperty('--img', u); } }
 
   // ---------- opening: the GSX promo film, playing in real time ----------
-  const introV = document.getElementById('gsIntroV'), introVids = [...introV.querySelectorAll('video')];
+  const introV = document.getElementById('gsIntroV');
+  let introVids = [...introV.querySelectorAll('video')];
+  // iPhones in Low Power Mode refuse to autoplay ANY <video> and show a play button instead.
+  // Safari will still play an .mp4 inside an <img> tag on its own, so on Apple devices we swap to that.
+  const apple = /Apple/.test(navigator.vendor || '');
+  let blocked = false;
+  function asImage(v) {
+    const img = document.createElement('img');
+    img.className = v.className; img.alt = ''; img.setAttribute('aria-hidden', 'true');
+    img.style.cssText = v.style.cssText;
+    const poster = v.getAttribute('poster') || (v.dataset.k ? `img/poster/${v.dataset.k}.jpg` : '');
+    img.onerror = () => { img.onerror = null; if (poster) img.src = poster; };   // no mp4-in-img support: show a still instead
+    img.src = v.currentSrc || v.getAttribute('src');
+    v.replaceWith(img); return img;
+  }
+  function onBlocked() {
+    if (blocked || !apple) return; blocked = true;
+    introVids = introVids.map(v => asImage(v)).filter(Boolean);
+    vids.forEach(o => { if (o.loaded && o.v.tagName === 'VIDEO') o.v = asImage(o.v); });
+  }
+  const tryPlay = v => { if (v.tagName !== 'VIDEO' || !v.paused) return; const pr = v.play(); if (pr) pr.catch(e => { if (e && e.name === 'NotAllowedError') onBlocked(); }); };
   // start on load; iPhones in Low Power Mode refuse until the first touch, so retry on any touch/scroll
-  const kick = () => introVids.forEach(v => { v.muted = true; v.defaultMuted = true; if (v.paused) v.play().catch(() => {}); });
+  const kick = () => introVids.forEach(v => { if (v.tagName === 'VIDEO') { v.muted = true; v.defaultMuted = true; tryPlay(v); } });
   kick();
-  ['touchstart', 'pointerdown', 'scroll', 'keydown'].forEach(ev => addEventListener(ev, kick, { passive: true, once: true }));
+  ['touchend', 'click', 'keydown'].forEach(ev => addEventListener(ev, kick, { passive: true, once: true }));
 
   // ---------- video layers: loaded just before they're needed, played only while visible ----------
   const vids = [...film.querySelectorAll('.gs-v')].map(v => ({ v, k: v.dataset.k, loaded: false }));
-  function prime(o) { if (o.loaded) return; o.loaded = true; o.v.muted = true; if (mob) o.v.style.setProperty('--bg', `url(img/bg/${o.k}.jpg)`); o.v.src = `video/${o.k}${mob ? '-m' : ''}.mp4`; o.v.preload = 'auto'; o.v.load(); }
+  function prime(o) {
+    if (o.loaded) return; o.loaded = true; o.v.muted = true;
+    if (mob) o.v.style.setProperty('--bg', `url(img/bg/${o.k}.jpg)`);
+    o.v.src = `video/${o.k}${mob ? '-m' : ''}.mp4`;
+    if (blocked) { o.v = asImage(o.v); return; }
+    o.v.preload = 'auto'; o.v.load();
+  }
 
   // ---------- lineup card ----------
   const card = document.getElementById('gsModel'), cN = document.getElementById('gsModelN'), cT = document.getElementById('gsModelT'),
@@ -142,13 +168,14 @@
     if (Math.abs(target - p) < 1e-5) p = target;
     const ia = 1 - sm(.062, .085, p);
     introV.style.opacity = ia.toFixed(3);
-    introVids.forEach(v => { if (ia > .01) { if (v.paused) v.play().catch(() => {}); } else if (!v.paused) v.pause(); });
+    introVids.forEach(v => { if (v.tagName !== 'VIDEO') return; if (ia > .01) tryPlay(v); else if (!v.paused) v.pause(); });
     vids.forEach(o => {
       const [a, b] = SCENES[o.k];
       if (p > a - .05 && p < b + .02) prime(o);
       const al = alpha(a, b, p);
       o.v.style.opacity = al.toFixed(3);
-      if (al > .01) { if (o.v.paused) o.v.play().catch(() => {}); }
+      if (o.v.tagName !== 'VIDEO') return;
+      if (al > .01) tryPlay(o.v);
       else if (!o.v.paused) o.v.pause();
     });
     photoFilm(mLayers, M0, MW, p, M0 + MW * MODELS.length + .01);
