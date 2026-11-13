@@ -44,15 +44,18 @@
   function layer(src) { const d = document.createElement('div'); d.className = 'gs-ph'; d.dataset.src = src; photos.appendChild(d); return d; }
   const mLayers = MODELS.map(m => { const d = layer(`img/${m.img}.jpg`); d.classList.add('gs-ph-m'); return d; });
   const gLayers = GSX.map(g => layer(`img/gsx360/${g[0]}.jpg`));
-  function ensure(d) { if (!d.style.backgroundImage) d.style.backgroundImage = `url("${d.dataset.src}")`; }
+  function ensure(d) { if (!d.style.backgroundImage) { const u = `url("${d.dataset.src}")`; d.style.backgroundImage = u; d.style.setProperty('--img', u); } }
 
   // ---------- opening: the GSX promo film, playing in real time ----------
   const introV = document.getElementById('gsIntroV'), introVids = [...introV.querySelectorAll('video')];
-  introVids.forEach(v => v.play().catch(() => {}));
+  // start on load; iPhones in Low Power Mode refuse until the first touch, so retry on any touch/scroll
+  const kick = () => introVids.forEach(v => { v.muted = true; v.defaultMuted = true; if (v.paused) v.play().catch(() => {}); });
+  kick();
+  ['touchstart', 'pointerdown', 'scroll', 'keydown'].forEach(ev => addEventListener(ev, kick, { passive: true, once: true }));
 
   // ---------- video layers: loaded just before they're needed, played only while visible ----------
   const vids = [...film.querySelectorAll('.gs-v')].map(v => ({ v, k: v.dataset.k, loaded: false }));
-  function prime(o) { if (o.loaded) return; o.loaded = true; o.v.src = `video/${o.k}${mob ? '-m' : ''}.mp4`; o.v.preload = 'auto'; o.v.load(); }
+  function prime(o) { if (o.loaded) return; o.loaded = true; o.v.muted = true; if (mob) o.v.style.setProperty('--bg', `url(img/bg/${o.k}.jpg)`); o.v.src = `video/${o.k}${mob ? '-m' : ''}.mp4`; o.v.preload = 'auto'; o.v.load(); }
 
   // ---------- lineup card ----------
   const card = document.getElementById('gsModel'), cN = document.getElementById('gsModelN'), cT = document.getElementById('gsModelT'),
@@ -94,7 +97,7 @@
     });
     nav[0].parentNode.style.opacity = p > .82 ? 0 : 1;
     cue.style.opacity = p > .01 ? 0 : 1;
-    mark.style.opacity = p < .065 || p > .82 ? 0 : 1;
+    mark.style.opacity = p > .82 ? 0 : 1;
     mph.textContent = Math.round(97 * sm(.345, .372, p));
 
     // lineup: which boat, and how far through it
@@ -156,6 +159,6 @@
 
   // ---------- in-page jumps ----------
   const jump = q => { const top = film.getBoundingClientRect().top + scrollY; scrollTo({ top: top + (film.offsetHeight - stick.clientHeight) * q, behavior: 'smooth' }); };
-  film.querySelector('[data-top]').addEventListener('click', e => { e.preventDefault(); jump(0); });
+  film.querySelectorAll('[data-top],[data-home]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); jump(0); }));
   film.querySelector('[data-jump="models"]').addEventListener('click', e => { e.preventDefault(); jump(M0 + MW * .4); });
 })();
