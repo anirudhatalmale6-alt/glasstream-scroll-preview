@@ -5,10 +5,9 @@
 (function () {
   const film = document.getElementById('film');
   const stick = film.querySelector('.gs-stick');
-  const cv = document.getElementById('gsCanvas'), cx = cv.getContext('2d');
   const chaps = [...film.querySelectorAll('.gs-ch')];
   const nav = [...document.querySelectorAll('#gsNav span')];
-  const cue = document.getElementById('gsCue'), load = document.getElementById('gsLoad'), loadBar = document.getElementById('gsLoadBar');
+  const cue = document.getElementById('gsCue');
   const mph = document.getElementById('gsMph'), mark = film.querySelector('.gs-mark');
   const photos = document.getElementById('gsPhotos');
 
@@ -36,9 +35,9 @@
 
   // ---------- timeline ----------
   const F = .018;
-  const SCENES = { power: [.05, .145], ride: [.135, .225], angler: [.215, .305], story: [.295, .385], gsx: [.63, .715], finale: [.815, 1.2] };
-  const M0 = .375, MW = .032;              // lineup: one boat every MW of scroll
-  const G0 = .705, GW = .0122;             // GSX 360 photo film
+  const SCENES = { gsx: [.32, .405], power: [.505, .59], ride: [.58, .665], angler: [.655, .74], story: [.73, .82], finale: [.81, 1.2] };
+  const M0 = .085, MW = .03;               // lineup: one boat every MW of scroll
+  const G0 = .395, GW = .0122;             // GSX 360 photo film
   const alpha = (a, b, p, f = F) => Math.min(sm(a, a + f, p), 1 - sm(b - f, b, p));
 
   // ---------- photo layers (lineup + GSX 360), built from the data ----------
@@ -47,33 +46,9 @@
   const gLayers = GSX.map(g => layer(`img/gsx360/${g[0]}.jpg`));
   function ensure(d) { if (!d.style.backgroundImage) d.style.backgroundImage = `url("${d.dataset.src}")`; }
 
-  // ---------- opening: scrubbed frames ----------
-  const N = 85, frames = new Array(N), ok = new Array(N).fill(false);
-  const dir = mob ? 'runM' : 'runD';
-  let got = 0;
-  function loadFrames(step) {
-    return Promise.all(Array.from({ length: Math.ceil(N / step) }, (_, j) => j * step).filter(i => !frames[i]).map(i => new Promise(res => {
-      const im = new Image(); im.decoding = 'async';
-      im.onload = () => { ok[i] = true; got++; loadBar.style.width = Math.min(100, got / Math.ceil(N / 4) * 100) + '%'; res(); };
-      im.onerror = res; im.src = `frames/${dir}/${String(i + 1).padStart(3, '0')}.webp`; frames[i] = im;
-    })));
-  }
-  loadFrames(4).then(() => { load.classList.add('done'); return loadFrames(1); });
-  function frameAt(k) {
-    const i = Math.round(clamp(k) * (N - 1));
-    for (let j = i; j >= 0; j--) if (ok[j]) return frames[j];
-    for (let j = i; j < N; j++) if (ok[j]) return frames[j];
-    return null;
-  }
-  let DPR = 1;
-  function resize() { DPR = Math.min(devicePixelRatio || 1, 2); cv.width = Math.round(stick.clientWidth * DPR); cv.height = Math.round(stick.clientHeight * DPR); cx.imageSmoothingQuality = 'high'; }
-  addEventListener('resize', resize); resize();
-  function drawRun(p) {
-    const img = frameAt(p / .07); if (!img) return;
-    const s = Math.max(cv.width / img.naturalWidth, cv.height / img.naturalHeight) * (1 + p * .9);
-    const w = img.naturalWidth * s, h = img.naturalHeight * s;
-    cx.drawImage(img, (cv.width - w) / 2, (cv.height - h) / 2, w, h);
-  }
+  // ---------- opening: the GSX promo film, playing in real time ----------
+  const introV = document.getElementById('gsIntroV'), introVids = [...introV.querySelectorAll('video')];
+  introVids.forEach(v => v.play().catch(() => {}));
 
   // ---------- video layers: loaded just before they're needed, played only while visible ----------
   const vids = [...film.querySelectorAll('.gs-v')].map(v => ({ v, k: v.dataset.k, loaded: false }));
@@ -88,7 +63,7 @@
   let shown = -1;
   function showModel(i) {
     if (i === shown) return; shown = i; const m = MODELS[i];
-    cN.innerHTML = `05 &nbsp;/&nbsp; The lineup &nbsp;&middot;&nbsp; ${i + 1} of ${MODELS.length}`;
+    cN.innerHTML = `01 &nbsp;/&nbsp; The lineup &nbsp;&middot;&nbsp; ${i + 1} of ${MODELS.length}`;
     cT.textContent = m.n; cP.textContent = m.t;
     cS.innerHTML = m.s.map((v, k) => `<div><dt>${SPEC_LABELS[k]}</dt><dd>${v}</dd></div>`).join('');
     cA.href = `https://www.glasstream.com/${m.url}`; cA.textContent = `Explore the ${m.n}`;
@@ -98,7 +73,7 @@
   let capShown = -1;
 
   // ---------- overlays ----------
-  const marks = [0, .06, .14, .22, .3, .375, .635, .82, 1];
+  const marks = [0, .085, .32, .505, .58, .655, .73, .815, 1];
   function overlays(p) {
     const narrow = innerWidth <= 820;
     chaps.forEach(c => {
@@ -119,8 +94,8 @@
     });
     nav[0].parentNode.style.opacity = p > .82 ? 0 : 1;
     cue.style.opacity = p > .01 ? 0 : 1;
-    mark.style.opacity = p < .05 || p > .82 ? 0 : 1;
-    mph.textContent = Math.round(97 * sm(.66, .69, p));
+    mark.style.opacity = p < .065 || p > .82 ? 0 : 1;
+    mph.textContent = Math.round(97 * sm(.345, .372, p));
 
     // lineup: which boat, and how far through it
     const mi = (p - M0) / MW, inLine = mi >= 0 && mi < MODELS.length;
@@ -162,9 +137,9 @@
     if (!visible) return;
     p += (target - p) * (1 - Math.exp(-dt * 9));
     if (Math.abs(target - p) < 1e-5) p = target;
-    const runA = 1 - sm(.05, .068, p);
-    cv.style.opacity = runA.toFixed(3);
-    if (runA > 0) drawRun(p);
+    const ia = 1 - sm(.062, .085, p);
+    introV.style.opacity = ia.toFixed(3);
+    introVids.forEach(v => { if (ia > .01) { if (v.paused) v.play().catch(() => {}); } else if (!v.paused) v.pause(); });
     vids.forEach(o => {
       const [a, b] = SCENES[o.k];
       if (p > a - .05 && p < b + .02) prime(o);

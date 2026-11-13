@@ -10,13 +10,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;1,700;1,800&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="gs.css?v=3">
+<link rel="stylesheet" href="gs.css?v=4">
 </head>
 <body>
 
 <section class="gs" id="film" aria-label="Glasstream, told as you scroll">
   <div class="gs-stick">
-    <canvas id="gsCanvas" aria-hidden="true"></canvas>
+    <div class="gs-intro-v" id="gsIntroV">
+      <video class="gs-iv-bg" muted playsinline loop autoplay preload="auto" poster="img/intro-poster.jpg" src="video/intro.mp4"></video>
+      <video class="gs-iv-fg" muted playsinline loop autoplay preload="auto" poster="img/intro-poster.jpg" src="video/intro.mp4"></video>
+    </div>
     <video class="gs-v" data-k="power" muted playsinline loop preload="none"></video>
     <video class="gs-v" data-k="ride" muted playsinline loop preload="none"></video>
     <video class="gs-v" data-k="angler" muted playsinline loop preload="none"></video>
@@ -32,25 +35,25 @@
       <a class="gs-pill" href="https://www.glasstream.com/home-2-2">Find a Dealer</a>
     </nav>
 
-    <div class="gs-ch gs-c gs-intro" data-a="-1" data-b=".05">
+    <div class="gs-ch gs-l gs-intro" data-a="-1" data-b=".07">
       <img class="gs-logo" src="img/logo.png" alt="Glasstream">
       <h1>The standard <em>others chase.</em></h1>
     </div>
 
-    <div class="gs-ch gs-l" data-a=".065" data-b=".135">
-      <span class="gs-k">01 &nbsp;/&nbsp; Performance</span>
+    <div class="gs-ch gs-l" data-a=".52" data-b=".58">
+      <span class="gs-k">03 &nbsp;/&nbsp; Performance</span>
       <h2>Engineered for <em>serious anglers.</em></h2>
       <p>Glasstream builds performance center consoles that run farther, fish longer and last longer, on lakes, rivers and salt.</p>
     </div>
 
-    <div class="gs-ch gs-r" data-a=".145" data-b=".215">
-      <span class="gs-k">02 &nbsp;/&nbsp; The ride</span>
+    <div class="gs-ch gs-r" data-a=".595" data-b=".655">
+      <span class="gs-k">04 &nbsp;/&nbsp; The ride</span>
       <h2>Bone-dry ride. <em>Planted handling.</em></h2>
       <p>Hulls that stay planted when the water turns real, and a ride that makes the day feel longer.</p>
     </div>
 
-    <div class="gs-ch gs-l" data-a=".225" data-b=".295">
-      <span class="gs-k">03 &nbsp;/&nbsp; Angler-first</span>
+    <div class="gs-ch gs-l" data-a=".67" data-b=".73">
+      <span class="gs-k">05 &nbsp;/&nbsp; Angler-first</span>
       <h2>Built around <em>the fish.</em></h2>
       <ul class="gs-list">
         <li>Integrated rod holders in the hull and console frame</li>
@@ -59,14 +62,14 @@
       </ul>
     </div>
 
-    <div class="gs-ch gs-r" data-a=".305" data-b=".37">
-      <span class="gs-k">04 &nbsp;/&nbsp; Dothan, Alabama</span>
+    <div class="gs-ch gs-r" data-a=".745" data-b=".81">
+      <span class="gs-k">06 &nbsp;/&nbsp; Dothan, Alabama</span>
       <h2>Built under <em>one roof.</em></h2>
       <p>Design, tooling, lamination, rigging, upholstery and water test. Every step happens in-house, in the factory Kruis Retherford rebuilt from an old GE plant, by a crew of doers, many of the finest of them women.</p>
     </div>
 
     <div class="gs-model" id="gsModel" aria-live="polite">
-      <span class="gs-k" id="gsModelN">05 &nbsp;/&nbsp; The lineup</span>
+      <span class="gs-k" id="gsModelN">01 &nbsp;/&nbsp; The lineup</span>
       <h2 id="gsModelT"></h2>
       <p id="gsModelP"></p>
       <dl class="gs-specs" id="gsModelS"></dl>
@@ -74,8 +77,8 @@
     </div>
     <div class="gs-dots" id="gsDots" aria-hidden="true"></div>
 
-    <div class="gs-ch gs-l gs-gsx" data-a=".645" data-b=".705">
-      <span class="gs-k">06 &nbsp;/&nbsp; GSX</span>
+    <div class="gs-ch gs-l gs-gsx" data-a=".335" data-b=".395">
+      <span class="gs-k">02 &nbsp;/&nbsp; GSX</span>
       <h2>The patent is ours. <em>The edge is yours.</em></h2>
       <div class="gs-speed"><b id="gsMph">0</b><span>mph<br>top speed</span></div>
       <div class="gs-gsx-models">
@@ -101,12 +104,11 @@
       </div>
     </div>
 
-    <div class="gs-rail-nav" id="gsNav" aria-hidden="true"><span>Intro</span><span>Performance</span><span>Ride</span><span>Angler</span><span>Dothan</span><span>Lineup</span><span>GSX</span><span>Dealers</span></div>
+    <div class="gs-rail-nav" id="gsNav" aria-hidden="true"><span>Intro</span><span>Lineup</span><span>GSX</span><span>Performance</span><span>Ride</span><span>Angler</span><span>Dothan</span><span>Dealers</span></div>
     <div class="gs-cue" id="gsCue"><span>Scroll</span><i></i></div>
-    <div class="gs-load" id="gsLoad"><i><b id="gsLoadBar"></b></i></div>
-  </div>
+      </div>
 </section>
 
-<script src="gs.js?v=3"></script>
+<script src="gs.js?v=4"></script>
 </body>
 </html>
