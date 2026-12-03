@@ -17,14 +17,14 @@
 
   // ---------- the boats, specs as listed on each Glasstream model page ----------
   const MODELS = [
-    { n: '20 CCR', t: 'One of the most versatile boats on the market, equally at home in fresh or saltwater.', img: 'm-20ccr', url: 'home-1-1-2-1-1-2-1', s: ['20\'', '7\'4"', '28 gal', '8"', 'Mercury 90 HP', '28 mph'] },
-    { n: '240 CCX', t: 'Sleek lines, innovation and high performance, on Glasstream\'s patented fuel-efficient hull.', img: 'm-240ccx', url: 'home-1-1-2-1-1-2', s: ['24\'7"', '8\'2"', '70 gal', '12"', 'Mercury 150', '32 mph'] },
-    { n: '280 PRO-XS', t: 'A family-friendly fishing vessel with a custom fiberglass hard top.', img: 'm-280pro', url: 'home-1-1-2-1-1-1', s: ['27\'8"', '8\'5"', '135 gal', '18"', 'Twin 200 HP', '42 mph'] },
-    { n: '280 SCX', t: 'Where form meets function. Strength, economy of operation and comfort.', img: 'm-280scx', url: 'home-1-1-2-1-1', s: ['27\'8"', '8\'5"', '135 gal', '18"', 'Twin 200 HP', '42 mph'] },
-    { n: '328 PRO-XS', t: 'A custom stepped hull and convertible cockpit seating for the whole family.', img: 'm-328pro', url: 'home-1-1-2-1', s: ['32\'', '8\'10"', '200 gal', '20"', 'Twin 300 HP', '48 mph'] },
-    { n: '328 SCX', t: 'A stepped hull with a first-class cuddy cabin for overnight adventures.', img: 'm-328scx', url: 'home-1-1-2', s: ['32\'', '8\'11"', '200 gal', '20"', 'Twin 300 HP', '48 mph'] },
-    { n: '360 PRO-XS', t: 'A game changer. Built for the serious angler who wants it all.', img: 'm-360pro', url: 'home-1-1-1', s: ['36\'', '10\'', '250 gal', '20"', 'Twin 300 HP', '48 mph'] },
-    { n: '360 SCX', t: 'A fully equipped Glasstream, riding on a stepped hull.', img: 'm-360scx', url: 'home-1-1', s: ['36\'', '10\'', '250 gal', '20"', 'Twin 300 HP', '48 mph'] }
+    { n: '20 CCR', t: 'One of the most versatile boats on the market, equally at home in fresh or saltwater.', img: 'm-20ccr', g: [0, 0, 0, 0, 0, 0], url: 'home-1-1-2-1-1-2-1', s: ['20\'', '7\'4"', '28 gal', '8"', 'Mercury 90 HP', '28 mph'] },
+    { n: '240 CCX', t: 'Sleek lines, innovation and high performance, on Glasstream\'s patented fuel-efficient hull.', img: 'm-240ccx', g: [0, 0, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0], url: 'home-1-1-2-1-1-2', s: ['24\'7"', '8\'2"', '70 gal', '12"', 'Mercury 150', '32 mph'] },
+    { n: '280 PRO-XS', t: 'A family-friendly fishing vessel with a custom fiberglass hard top.', img: 'm-280pro', g: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], url: 'home-1-1-2-1-1-1', s: ['27\'8"', '8\'5"', '135 gal', '18"', 'Twin 200 HP', '42 mph'] },
+    { n: '280 SCX', t: 'Where form meets function. Strength, economy of operation and comfort.', img: 'm-280scx', g: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0], url: 'home-1-1-2-1-1', s: ['27\'8"', '8\'5"', '135 gal', '18"', 'Twin 200 HP', '42 mph'] },
+    { n: '328 PRO-XS', t: 'A custom stepped hull and convertible cockpit seating for the whole family.', img: 'm-328pro', g: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], url: 'home-1-1-2-1', s: ['32\'', '8\'10"', '200 gal', '20"', 'Twin 300 HP', '48 mph'] },
+    { n: '328 SCX', t: 'A stepped hull with a first-class cuddy cabin for overnight adventures.', img: 'm-328scx', g: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], url: 'home-1-1-2', s: ['32\'', '8\'11"', '200 gal', '20"', 'Twin 300 HP', '48 mph'] },
+    { n: '360 PRO-XS', t: 'A game changer. Built for the serious angler who wants it all.', img: 'm-360pro', g: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], url: 'home-1-1-1', s: ['36\'', '10\'', '250 gal', '20"', 'Twin 300 HP', '48 mph'] },
+    { n: '360 SCX', t: 'A fully equipped Glasstream, riding on a stepped hull.', img: 'm-360scx', g: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0], url: 'home-1-1', s: ['36\'', '10\'', '250 gal', '20"', 'Twin 300 HP', '48 mph'] }
   ];
   const SPEC_LABELS = ['Length', 'Beam', 'Fuel', 'Draft', 'Power', 'Cruise'];
   const GSX = [
@@ -42,7 +42,29 @@
 
   // ---------- photo layers (lineup + GSX 360), built from the data ----------
   function layer(src) { const d = document.createElement('div'); d.className = 'gs-ph'; d.dataset.src = src; photos.appendChild(d); return d; }
-  const mLayers = MODELS.map(m => { const d = layer(`img/${m.img}.jpg`); d.classList.add('gs-ph-m'); return d; });
+  // each boat's layer holds its whole photo gallery; swiping left/right moves through it
+  const key = m => m.img.slice(2);
+  const mLayers = MODELS.map(m => {
+    const d = document.createElement('div'); d.className = 'gs-ph gs-ph-m'; photos.appendChild(d);
+    m.g.forEach((portrait, j) => {
+      const gi = document.createElement('div'); gi.className = 'gs-gi' + (j === 0 ? ' on' : '');
+      gi.dataset.src = `img/g/${key(m)}/${String(j).padStart(2, '0')}.jpg`; if (portrait) gi.dataset.portrait = '';
+      d.appendChild(gi);
+    });
+    return d;
+  });
+  const gIdx = MODELS.map(() => 0);
+  function loadGallery(i) {
+    const kids = mLayers[i].children, n = kids.length, c = gIdx[i];
+    [c, (c + 1) % n, (c - 1 + n) % n].forEach(j => { const gi = kids[j]; if (!gi.style.getPropertyValue('--img')) gi.style.setProperty('--img', `url("${gi.dataset.src}")`); });
+  }
+  function setPhoto(i, j) {
+    const kids = mLayers[i].children, n = kids.length;
+    gIdx[i] = (j + n) % n;
+    loadGallery(i);
+    [...kids].forEach((gi, k) => gi.classList.toggle('on', k === gIdx[i]));
+    if (i === shown) galN.textContent = `${gIdx[i] + 1} / ${n}`;
+  }
   const gLayers = GSX.map(g => layer(`img/gsx360/${g[0]}.jpg`));
   function ensure(d) { if (!d.style.backgroundImage) { const u = `url("${d.dataset.src}")`; d.style.backgroundImage = u; d.style.setProperty('--img', u); } }
 
@@ -89,13 +111,15 @@
   const dots = document.getElementById('gsDots');
   dots.innerHTML = MODELS.map(m => `<i title="${m.n}"></i>`).join('');
   const dotEls = [...dots.children];
-  let shown = -1;
+  let shown = -1, inLineNow = false;
+  const galN = document.getElementById('gsGalN');
   function showModel(i) {
     if (i === shown) return; shown = i; const m = MODELS[i];
     cN.innerHTML = `01 &nbsp;/&nbsp; The lineup &nbsp;&middot;&nbsp; ${i + 1} of ${MODELS.length}`;
     cT.textContent = m.n; cP.textContent = m.t;
     cS.innerHTML = m.s.map((v, k) => `<div><dt>${SPEC_LABELS[k]}</dt><dd>${v}</dd></div>`).join('');
     cA.href = `https://www.glasstream.com/${m.url}`; cA.textContent = `Explore the ${m.n}`;
+    galN.textContent = `${gIdx[i] + 1} / ${m.g.length}`;
     card.classList.remove('swap'); void card.offsetWidth; card.classList.add('swap');
   }
   const cap = document.getElementById('gsCap'), capT = document.getElementById('gsCapT');
@@ -131,7 +155,7 @@
     if (inLine) showModel(Math.floor(mi));
     const f = mi - Math.floor(mi);
     card.style.opacity = inLine ? Math.min(sm(.12, .28, f), mi < MODELS.length - 1 ? 1 : 1 - sm(.8, 1, f)).toFixed(3) : 0;
-    card.classList.toggle('on', inLine);
+    card.classList.toggle('on', inLine); inLineNow = inLine;
     dots.style.opacity = inLine ? 1 : 0;
     dotEls.forEach((d, i) => d.classList.toggle('on', inLine && i === Math.floor(mi)));
 
@@ -149,7 +173,7 @@
       const fadeIn = i === 0 ? sm(a - .012, a + .004, p) : sm(a - w * .18, a + w * .18, p);
       const fadeOut = i === list.length - 1 ? 1 - sm(last - .012, last, p) : 1;
       const o = Math.min(fadeIn, fadeOut) * (p < b + w * .2 ? 1 : 0);
-      if (o > 0 || (p > a - w * 1.5 && p < b)) ensure(d);
+      if (o > 0 || (p > a - w * 1.5 && p < b)) { if (d.classList.contains('gs-ph-m')) loadGallery(i); else ensure(d); }
       d.style.opacity = o.toFixed(3);
       if (o > 0) { const k = clamp((p - a + w * .2) / (w * 1.4)); d.style.transform = `scale(${(1.04 + k * .1).toFixed(4)}) translateX(${((i % 2 ? -1 : 1) * k * 1.6).toFixed(2)}%)`; }
     });
@@ -183,6 +207,19 @@
     overlays(p);
   }
   requestAnimationFrame(t => { last = t; frame(t); });
+
+  // ---------- gallery: swipe, drag, arrows, keys ----------
+  document.getElementById('gsPrev').addEventListener('click', () => { if (shown >= 0) setPhoto(shown, gIdx[shown] - 1); });
+  document.getElementById('gsNext').addEventListener('click', () => { if (shown >= 0) setPhoto(shown, gIdx[shown] + 1); });
+  let sx = 0, sy = 0, st = 0, down = false;
+  stick.addEventListener('pointerdown', e => { down = true; sx = e.clientX; sy = e.clientY; st = performance.now(); }, { passive: true });
+  stick.addEventListener('pointerup', e => {
+    if (!down) return; down = false;
+    const dx = e.clientX - sx, dy = e.clientY - sy;
+    if (!inLineNow || shown < 0 || e.target.closest('a,button')) return;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.3 && performance.now() - st < 900) setPhoto(shown, gIdx[shown] + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+  addEventListener('keydown', e => { if (!inLineNow || shown < 0) return; if (e.key === 'ArrowRight') setPhoto(shown, gIdx[shown] + 1); if (e.key === 'ArrowLeft') setPhoto(shown, gIdx[shown] - 1); });
 
   // ---------- in-page jumps ----------
   const jump = q => { const top = film.getBoundingClientRect().top + scrollY; scrollTo({ top: top + (film.offsetHeight - stick.clientHeight) * q, behavior: 'smooth' }); };

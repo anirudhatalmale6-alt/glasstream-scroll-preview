@@ -222,3 +222,22 @@ video::-webkit-media-controls,video::-webkit-media-controls-panel,video::-webkit
 .gs-iv-fg{top:13vh;bottom:3vh;height:84vh}
 .gs-cue{display:none}
 @media (max-width:820px){.gs-iv-fg{top:0;bottom:0;height:100%}}
+
+/* per-boat photo galleries */
+.gs-stick{touch-action:pan-y}
+.gs-ph-m::before,.gs-ph-m::after{content:none!important}
+.gs-gi{position:absolute;inset:0;opacity:0;transition:opacity .5s ease}
+.gs-gi.on{opacity:1}
+.gs-gi::before{content:"";position:absolute;inset:-8%;background:var(--img) center/cover no-repeat;filter:blur(24px) brightness(.4)}
+.gs-gi::after{content:"";position:absolute;inset:0;background:var(--img) center/cover no-repeat}
+.gs-gi[data-portrait]::after{background-size:contain}
+.gs-gal{display:flex;align-items:center;gap:10px;margin:0 0 16px}
+.gs-gal button{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.06);color:#fff;font-size:22px;line-height:1;cursor:pointer;transition:background .25s,border-color .25s}
+.gs-gal button:hover{background:rgba(255,255,255,.18);border-color:#fff}
+.gs-gal span{font-family:var(--disp);font-size:12px;letter-spacing:.1em;min-width:58px;text-align:center}
+.gs-gal small{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute-2);margin-left:6px}
+@media (max-width:820px){
+  .gs-gi::after{background:var(--img) 50% 27%/116% auto no-repeat}
+  .gs-gi[data-portrait]::after{background:var(--img) 50% 14%/auto 58% no-repeat}
+  .gs-gal{margin:0 0 10px}.gs-gal button{width:34px;height:34px;font-size:20px}
+}
